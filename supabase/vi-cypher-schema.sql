@@ -65,7 +65,13 @@ as $$
   order by vote_count desc, a.name asc;
 $$;
 
-grant execute on function public.get_cypher_leaderboard() to anon, authenticated;
+grant execute on function public.get_cypher_leaderboard() to anon, authenticated, service_role;
+
+grant usage on schema public to postgres, anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+
+grant execute on function public.cypher_setting_bool(text) to anon, authenticated, service_role;
 
 create or replace function public.cypher_setting_bool(p_key text)
 returns boolean

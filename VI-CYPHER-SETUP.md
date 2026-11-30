@@ -55,5 +55,6 @@ Visitor ID lives in **localStorage**. Clearing site data or another browser = an
 | Issue | Fix |
 |--------|-----|
 | Vote fails | Deploy all four Edge Functions |
+| `permission denied for table` | Run `supabase/vi-cypher-grants-fix.sql` in SQL Editor |
 | Leaderboard empty | Approve artists in admin |
 | Yellow banner | Fill `config/supabase.config.js` |
