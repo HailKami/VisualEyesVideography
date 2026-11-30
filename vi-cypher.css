@@ -1,14 +1,28 @@
 /* VI Cypher 2027 campaign */
 .vi-cypher-page {
-    background: var(--bg-dark);
+    --vi-cypher-bg: url('assets/vi-cypher-bg.jpg');
+    background-color: #0a0a0a;
+    background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.88) 45%, rgba(0, 0, 0, 0.92) 100%),
+        var(--vi-cypher-bg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+    .vi-cypher-page {
+        background-attachment: scroll;
+    }
 }
 
 .vi-cypher-hero {
     padding: 8rem 0 4rem;
     text-align: center;
-    background: linear-gradient(180deg, #0a0a0a 0%, var(--bg-dark) 100%);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 70%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
 }
 
 .vi-cypher-hero h1 {
@@ -112,10 +126,11 @@
 }
 
 .vi-cypher-card {
-    background: var(--bg-white);
+    background: rgba(18, 18, 18, 0.92);
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
     transition: var(--transition);
 }
 
@@ -167,7 +182,7 @@
     font-family: 'Playfair Display', serif;
     font-size: 1.2rem;
     margin-bottom: 0.25rem;
-    color: var(--text-dark);
+    color: var(--text-light);
 }
 
 .vi-cypher-card__meta {
@@ -209,8 +224,9 @@
     margin: 0 auto;
     padding: 1.75rem;
     border-radius: 14px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-white);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    background: rgba(14, 14, 14, 0.92);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
 .vi-cypher-nominate label {
