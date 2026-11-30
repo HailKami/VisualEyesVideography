@@ -1,0 +1,8 @@
+# Static site only — supabase/ is schema + Deno functions (deployed via Supabase CLI, not Railway).
+providers = ["node"]
+
+[phases.install]
+cmds = ["npm install"]
+
+[start]
+cmd = "npm start"
