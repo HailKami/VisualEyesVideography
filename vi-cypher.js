@@ -210,20 +210,63 @@
         }
     }
 
-    function fileToBase64(file) {
+    /** Square center crop, biased toward top so faces stay in frame (matches ballot CSS). */
+    function prepareArtistPhoto(file) {
         return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const result = reader.result;
-                if (typeof result !== 'string') {
-                    reject(new Error('Invalid file'));
+            const url = URL.createObjectURL(file);
+            const img = new Image();
+            img.onload = () => {
+                URL.revokeObjectURL(url);
+                const w = img.naturalWidth;
+                const h = img.naturalHeight;
+                const side = Math.min(w, h);
+                const sx = Math.max(0, (w - side) / 2);
+                const sy = Math.max(0, Math.min((h - side) * 0.15, h - side));
+                const maxOut = 1200;
+                const out = Math.min(side, maxOut);
+                const canvas = document.createElement('canvas');
+                canvas.width = out;
+                canvas.height = out;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                    reject(new Error('Could not process image'));
                     return;
                 }
-                const base64 = result.split(',')[1];
-                resolve(base64);
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, out, out);
+                const mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                const dataUrl = canvas.toDataURL(mime, 0.9);
+                const base64 = dataUrl.split(',')[1];
+                resolve({ image_base64: base64, image_mime: mime });
             };
-            reader.onerror = () => reject(reader.error);
-            reader.readAsDataURL(file);
+            img.onerror = () => {
+                URL.revokeObjectURL(url);
+                reject(new Error('Could not read image'));
+            };
+            img.src = url;
+        });
+    }
+
+    function bindPhotoPreview() {
+        const input = document.getElementById('nomPhoto');
+        const wrap = document.getElementById('viCypherPhotoPreview');
+        const img = document.getElementById('viCypherPhotoPreviewImg');
+        if (!input || !wrap || !img) return;
+        input.addEventListener('change', async () => {
+            const file = input.files?.[0];
+            if (!file || !ALLOWED_TYPES.includes(file.type)) {
+                wrap.classList.remove('is-visible');
+                wrap.setAttribute('aria-hidden', 'true');
+                return;
+            }
+            try {
+                const { image_base64, image_mime } = await prepareArtistPhoto(file);
+                const mime = image_mime || 'image/jpeg';
+                img.src = `data:${mime};base64,${image_base64}`;
+                wrap.classList.add('is-visible');
+                wrap.setAttribute('aria-hidden', 'false');
+            } catch (e) {
+                wrap.classList.remove('is-visible');
+            }
         });
     }
 
@@ -248,21 +291,19 @@
             return;
         }
         try {
-            const image_base64 = await fileToBase64(file);
+            const { image_base64, image_mime } = await prepareArtistPhoto(file);
             await invokeFunction('cypher-nominate', {
                 voter_token: getVoterToken(),
                 name,
                 island,
                 social_url: social,
                 image_base64,
-                image_mime: file.type,
+                image_mime,
             });
             e.target.reset();
-            setMessage(
-                'viCypherNomMsg',
-                'Nomination submitted! It will appear after VisualEyes approves it.',
-                true
-            );
+            document.getElementById('viCypherPhotoPreview')?.classList.remove('is-visible');
+            setMessage('viCypherNomMsg', 'Added to the ballot — fans can vote now!', true);
+            await refreshLeaderboard();
         } catch (err) {
             setMessage('viCypherNomMsg', err.message || 'Submission failed.', false);
         }
@@ -368,6 +409,7 @@
         await refreshLeaderboard();
 
         document.getElementById('viCypherNominateForm')?.addEventListener('submit', submitNomination);
+        bindPhotoPreview();
         document.getElementById('viCypherAdminUnlock')?.addEventListener('click', tryAdminUnlock);
 
         if (getAdminSecret() && document.getElementById('viCypherAdminPanel')) {

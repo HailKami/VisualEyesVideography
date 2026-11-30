@@ -134,6 +134,29 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
+}
+
+.vi-cypher-photo-preview {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: #111;
+    display: none;
+}
+
+.vi-cypher-photo-preview.is-visible {
+    display: block;
+}
+
+.vi-cypher-photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
 }
 
 .vi-cypher-card__body {
@@ -288,5 +311,6 @@
     width: 56px;
     height: 56px;
     object-fit: cover;
+    object-position: center 20%;
     border-radius: 8px;
 }

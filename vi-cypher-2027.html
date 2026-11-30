@@ -7,7 +7,7 @@
     <title>VI Cypher 2027 | VisualEyes Videography</title>
     <link rel="canonical" href="https://visualeyesvideography.com/vi-cypher-2027.html">
     <link rel="stylesheet" href="styles.css?v=10">
-    <link rel="stylesheet" href="vi-cypher.css?v=2">
+    <link rel="stylesheet" href="vi-cypher.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@
 
         <section class="vi-cypher-section" aria-labelledby="nom-heading">
             <h2 id="nom-heading">Nominate an artist</h2>
-            <p class="section-hint">Upload a clear photo and the artist name. Submissions are reviewed before going live.</p>
+            <p class="section-hint">Upload a clear <strong>face-forward</strong> photo — we center-crop it so the artist stays in frame on the ballot.</p>
             <p id="viCypherNominateGate" class="section-hint" hidden>Nominations are closed for now.</p>
             <form id="viCypherNominateForm" class="vi-cypher-nominate">
                 <label for="nomArtistName">Artist name *</label>
@@ -75,8 +75,11 @@
                 <label for="nomSocial">Instagram / YouTube link (optional)</label>
                 <input type="url" id="nomSocial" name="social" placeholder="https://">
 
-                <label for="nomPhoto">Artist photo * (JPG, PNG, or WebP — max 5 MB)</label>
+                <label for="nomPhoto">Artist photo * (face visible, JPG/PNG/WebP — max 5 MB)</label>
                 <input type="file" id="nomPhoto" name="photo" accept="image/jpeg,image/png,image/webp" required>
+                <div id="viCypherPhotoPreview" class="vi-cypher-photo-preview" aria-hidden="true">
+                    <img id="viCypherPhotoPreviewImg" alt="">
+                </div>
 
                 <button type="submit" class="btn btn-primary">Submit nomination</button>
                 <div id="viCypherNomMsg" class="vi-cypher-msg" hidden></div>
@@ -87,8 +90,8 @@
             <h2 id="rules-heading">How it works</h2>
             <div class="vi-cypher-rules">
                 <ul>
-                    <li>Fans nominate VI artists with a photo (pending VisualEyes approval).</li>
-                    <li>Approved artists appear on the ballot. <strong>One vote per day</strong> (saved on this phone/computer).</li>
+                    <li>Fans nominate VI artists with a photo — they go on the ballot right away.</li>
+                    <li><strong>One vote per day</strong> (saved on this phone/computer).</li>
                     <li>Top <strong>15</strong> artists are selected for production.</li>
                     <li>VisualEyes films <strong>3 cyphers</strong> with <strong>5 artists each</strong>.</li>
                     <li>By nominating or voting you agree submissions are fan tributes — artists must consent before filming.</li>

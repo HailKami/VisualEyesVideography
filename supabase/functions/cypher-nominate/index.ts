@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
       island,
       social_url,
       image_path: path,
-      status: 'pending',
+      status: 'approved',
       nominator_token: token,
     });
     if (insErr) return json({ error: insErr.message }, 500);
