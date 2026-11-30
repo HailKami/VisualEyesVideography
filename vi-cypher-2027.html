@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="VI Cypher 2027 — Nominate and vote for Virgin Islands artists. VisualEyes Videography hosts three USVI cyphers: 15 artists, 5 per video.">
+    <title>VI Cypher 2027 | VisualEyes Videography</title>
+    <link rel="canonical" href="https://visualeyesvideography.com/vi-cypher-2027.html">
+    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="vi-cypher.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="vi-cypher-page">
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html#home" class="logo">
+                    <img src="logo.png" alt="VisualEyes Videography" class="logo-img" loading="lazy">
+                    <span class="logo-text">VisualEyes Videography</span>
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html#home" class="nav-link">Home</a></li>
+                    <li><a href="index.html#portfolio" class="nav-link">Portfolio</a></li>
+                    <li><a href="events.html" class="nav-link">Events</a></li>
+                    <li><a href="vi-cypher-2027.html" class="nav-link active">VI Cypher 2027</a></li>
+                    <li><a href="quote.html" class="nav-link">Request Quote</a></li>
+                    <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="vi-cypher-hero">
+        <div class="container">
+            <span class="vi-cypher-tag">VisualEyes Presents</span>
+            <h1>VI Cypher 2027</h1>
+            <p>Fifteen Virgin Islands artists. Three cyphers. Five artists in each video — island energy, XXL-style, shot by VisualEyes. Nominate your favorite artist, vote for the top 15, then watch the ciphers drop.</p>
+            <div class="vi-cypher-stats">
+                <span>Goal: <strong>15 artists</strong></span>
+                <span>Format: <strong>3 videos × 5 artists</strong></span>
+                <span>Nominations: <strong id="viCypherNomStatus">—</strong></span>
+                <span>Voting: <strong id="viCypherVoteStatus">—</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="viCypherSetupNotice" class="vi-cypher-setup-notice" hidden>
+            <strong>Setup required:</strong> Add Supabase keys in <code>config/supabase.config.js</code>, run <code>supabase/vi-cypher-schema.sql</code>, and deploy Edge Functions (see <strong>VI-CYPHER-SETUP.md</strong>).
+        </div>
+
+        <section class="vi-cypher-section" aria-labelledby="vote-heading">
+            <h2 id="vote-heading">Vote for the VI Cypher 15</h2>
+            <p class="section-hint">No login — <strong>one vote per day on this device</strong>. Come back tomorrow to vote again. You can change your pick anytime today.</p>
+            <p class="section-hint"><a href="vi-cypher-admin.html">Admin</a></p>
+            <div id="viCypherLeaderboard"></div>
+        </section>
+
+        <section class="vi-cypher-section" aria-labelledby="nom-heading">
+            <h2 id="nom-heading">Nominate an artist</h2>
+            <p class="section-hint">Upload a clear photo and the artist name. Submissions are reviewed before going live.</p>
+            <p id="viCypherNominateGate" class="section-hint" hidden>Nominations are closed for now.</p>
+            <form id="viCypherNominateForm" class="vi-cypher-nominate">
+                <label for="nomArtistName">Artist name *</label>
+                <input type="text" id="nomArtistName" name="name" required maxlength="120" autocomplete="off">
+
+                <label for="nomIsland">Island (optional)</label>
+                <input type="text" id="nomIsland" name="island" maxlength="80" placeholder="St. Thomas, St. Croix, St. John…">
+
+                <label for="nomSocial">Instagram / YouTube link (optional)</label>
+                <input type="url" id="nomSocial" name="social" placeholder="https://">
+
+                <label for="nomPhoto">Artist photo * (JPG, PNG, or WebP — max 5 MB)</label>
+                <input type="file" id="nomPhoto" name="photo" accept="image/jpeg,image/png,image/webp" required>
+
+                <button type="submit" class="btn btn-primary">Submit nomination</button>
+                <div id="viCypherNomMsg" class="vi-cypher-msg" hidden></div>
+            </form>
+        </section>
+
+        <section class="vi-cypher-section" aria-labelledby="rules-heading">
+            <h2 id="rules-heading">How it works</h2>
+            <div class="vi-cypher-rules">
+                <ul>
+                    <li>Fans nominate VI artists with a photo (pending VisualEyes approval).</li>
+                    <li>Approved artists appear on the ballot. <strong>One vote per day</strong> (saved on this phone/computer).</li>
+                    <li>Top <strong>15</strong> artists are selected for production.</li>
+                    <li>VisualEyes films <strong>3 cyphers</strong> with <strong>5 artists each</strong>.</li>
+                    <li>By nominating or voting you agree submissions are fan tributes — artists must consent before filming.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 VisualEyes Videography. VI Cypher 2027.</p>
+                <p><a href="index.html">Back to homepage</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=12"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config/supabase.config.js"></script>
+    <script src="vi-cypher.js"></script>
+</body>
+</html>

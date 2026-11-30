@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>VI Cypher Admin | VisualEyes Videography</title>
+    <link rel="stylesheet" href="styles.css?v=10">
+    <link rel="stylesheet" href="vi-cypher.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+<body class="vi-cypher-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="vi-cypher-2027.html" class="logo"><span class="logo-text">VI Cypher Admin</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container vi-cypher-section">
+        <h2>Campaign controls</h2>
+        <p class="section-hint">Enter the admin password from Supabase secrets (<code>CYPHER_ADMIN_SECRET</code>).</p>
+
+        <div id="viCypherAdminGate" class="vi-cypher-nominate" style="max-width:400px;">
+            <label for="viCypherAdminSecret">Admin password</label>
+            <input type="password" id="viCypherAdminSecret" autocomplete="off" placeholder="Your secret">
+            <button type="button" class="btn btn-primary" id="viCypherAdminUnlock" style="margin-top:0.5rem;">Unlock admin</button>
+        </div>
+
+        <div id="viCypherAdminPanel" hidden>
+            <div class="vi-cypher-admin-actions">
+                <button type="button" data-toggle-setting="nominations_open">nominations</button>
+                <button type="button" data-toggle-setting="voting_open">voting</button>
+                <a href="vi-cypher-2027.html" class="btn btn-secondary">View public page</a>
+            </div>
+            <h2>Pending nominations</h2>
+            <div id="viCypherAdminPending"></div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config/supabase.config.js"></script>
+    <script src="vi-cypher.js"></script>
+</body>
+</html>
