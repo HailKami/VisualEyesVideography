@@ -54,13 +54,6 @@
             <strong>Setup required:</strong> Add Supabase keys in <code>config/supabase.config.js</code>, run <code>supabase/vi-cypher-schema.sql</code>, and deploy Edge Functions (see <strong>VI-CYPHER-SETUP.md</strong>).
         </div>
 
-        <section class="vi-cypher-section" aria-labelledby="vote-heading">
-            <h2 id="vote-heading">Vote for the VI Cypher 15</h2>
-            <p class="section-hint">No login — <strong>one vote per day on this device</strong>. Come back tomorrow to vote again. You can change your pick anytime today.</p>
-            <p class="section-hint"><a href="vi-cypher-admin.html">Admin</a></p>
-            <div id="viCypherLeaderboard"></div>
-        </section>
-
         <section class="vi-cypher-section" aria-labelledby="nom-heading">
             <h2 id="nom-heading">Nominate an artist</h2>
             <p class="section-hint">Upload a clear <strong>face-forward</strong> photo — we center-crop it so the artist stays in frame on the ballot.</p>
@@ -84,6 +77,13 @@
                 <button type="submit" class="btn btn-primary">Submit nomination</button>
                 <div id="viCypherNomMsg" class="vi-cypher-msg" hidden></div>
             </form>
+        </section>
+
+        <section class="vi-cypher-section" aria-labelledby="vote-heading">
+            <h2 id="vote-heading">Vote for the VI Cypher 15</h2>
+            <p class="section-hint">No login — <strong>one vote per day on this device</strong>. Come back tomorrow to vote again. You can change your pick anytime today.</p>
+            <p class="section-hint">Leaderboard shows <strong>most votes at the top</strong>. <a href="vi-cypher-admin.html">Admin</a></p>
+            <div id="viCypherLeaderboard"></div>
         </section>
 
         <section class="vi-cypher-section" aria-labelledby="rules-heading">

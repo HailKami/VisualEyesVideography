@@ -163,12 +163,18 @@
                 '<p class="section-hint">No approved artists yet. Nominate someone or check back after admin approval.</p>';
             return;
         }
+        const ranked = [...data].sort((a, b) => {
+            const va = Number(a.vote_count) || 0;
+            const vb = Number(b.vote_count) || 0;
+            if (vb !== va) return vb - va;
+            return String(a.name || '').localeCompare(String(b.name || ''));
+        });
         grid.innerHTML = '';
         grid.className = 'vi-cypher-grid';
         const voted = myVoteArtistId;
         const votingOpen = settings.voting_open && configured() && getVoterToken();
         const votedToday = Boolean(voted);
-        data.forEach((row, i) => {
+        ranked.forEach((row, i) => {
             const card = document.createElement('article');
             card.className = 'vi-cypher-card';
             const imgUrl = publicImageUrl(row.image_path);
