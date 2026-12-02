@@ -46,6 +46,14 @@ You do **not** need `CYPHER_IP_SALT` anymore.
 
 Open **`vi-cypher-admin.html`** and enter the same password as `CYPHER_ADMIN_SECRET`.
 
+After changing **`cypher-admin`**, redeploy that function:
+
+```bash
+supabase functions deploy cypher-admin
+```
+
+Admin can toggle nominations/voting, approve pending rows, **list all submissions**, **delete** duplicates, and **add votes** (1–500 per click) to an artist.
+
 ## 5. Fairness note
 
 Visitor ID lives in **localStorage**. Clearing site data or another browser = another vote that day. Good for a fan campaign; not as strict as login. For stricter control, use Google sign-in later.

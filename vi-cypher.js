@@ -352,6 +352,103 @@
                     const status = btn.getAttribute('data-action') === 'approve' ? 'approved' : 'rejected';
                     await adminInvoke('set_status', { id: btn.getAttribute('data-id'), status });
                     await adminLoadPending();
+                    await adminLoadArtists();
+                });
+            });
+        } catch (e) {
+            wrap.innerHTML = `<p class="section-hint">${escapeHtml(e.message)}</p>`;
+        }
+    }
+
+    function adminSocialCell(url) {
+        if (!url) return '—';
+        const safe = escapeHtml(url);
+        return `<a href="${safe}" target="_blank" rel="noopener noreferrer">Link</a>`;
+    }
+
+    async function adminLoadArtists() {
+        const wrap = document.getElementById('viCypherAdminArtists');
+        if (!wrap || !adminUnlocked) return;
+        wrap.innerHTML = '<p class="section-hint">Loading submissions…</p>';
+        try {
+            const { data } = await adminInvoke('list_artists');
+            if (!data?.length) {
+                wrap.innerHTML = '<p class="section-hint">No submissions yet.</p>';
+                return;
+            }
+            const sorted = [...data].sort((a, b) => {
+                const vc = (Number(b.vote_count) || 0) - (Number(a.vote_count) || 0);
+                if (vc !== 0) return vc;
+                return String(a.name || '').localeCompare(String(b.name || ''));
+            });
+            let html =
+                '<div class="vi-cypher-admin-scroll"><table class="vi-cypher-admin-table"><thead><tr>' +
+                '<th>Photo</th><th>Artist</th><th>Island</th><th>Social</th><th>Status</th><th>Votes</th><th>Actions</th>' +
+                '</tr></thead><tbody>';
+            sorted.forEach((row) => {
+                html += `<tr data-artist-id="${row.id}">
+              <td><img class="vi-cypher-thumb" src="${publicImageUrl(row.image_path)}" alt=""></td>
+              <td>${escapeHtml(row.name)}</td>
+              <td>${escapeHtml(row.island || '—')}</td>
+              <td>${adminSocialCell(row.social_url)}</td>
+              <td>${escapeHtml(row.status)}</td>
+              <td class="vi-cypher-admin-votes" data-votes="${row.vote_count}">${row.vote_count}</td>
+              <td class="vi-cypher-admin-row-actions">
+                <label class="vi-cypher-admin-add-votes">
+                  <span class="visually-hidden">Votes to add</span>
+                  <input type="number" min="1" max="500" value="1" class="vi-cypher-admin-vote-input">
+                </label>
+                <button type="button" class="vi-cypher-admin-btn-add" data-id="${row.id}">Add votes</button>
+                <button type="button" class="vi-cypher-admin-btn-del" data-id="${row.id}">Delete</button>
+              </td>
+            </tr>`;
+            });
+            html += '</tbody></table></div>';
+            wrap.innerHTML = html;
+
+            wrap.querySelectorAll('.vi-cypher-admin-btn-del').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-id');
+                    const tr = btn.closest('tr');
+                    const name = tr?.querySelector('td:nth-child(2)')?.textContent || 'this artist';
+                    if (!confirm(`Delete "${name}" and all their votes? This cannot be undone.`)) return;
+                    btn.disabled = true;
+                    try {
+                        await adminInvoke('delete_artist', { id });
+                        await adminLoadArtists();
+                        await adminLoadPending();
+                    } catch (e) {
+                        alert(e.message);
+                        btn.disabled = false;
+                    }
+                });
+            });
+
+            wrap.querySelectorAll('.vi-cypher-admin-btn-add').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const id = btn.getAttribute('data-id');
+                    const tr = btn.closest('tr');
+                    const input = tr?.querySelector('.vi-cypher-admin-vote-input');
+                    const count = parseInt(input?.value, 10);
+                    if (!count || count < 1 || count > 500) {
+                        alert('Enter a number from 1 to 500.');
+                        return;
+                    }
+                    btn.disabled = true;
+                    try {
+                        const res = await adminInvoke('add_votes', { id, count });
+                        const votesCell = tr?.querySelector('.vi-cypher-admin-votes');
+                        if (votesCell && res.added) {
+                            const cur = parseInt(votesCell.getAttribute('data-votes'), 10) || 0;
+                            const next = cur + res.added;
+                            votesCell.setAttribute('data-votes', String(next));
+                            votesCell.textContent = String(next);
+                        }
+                    } catch (e) {
+                        alert(e.message);
+                    } finally {
+                        btn.disabled = false;
+                    }
                 });
             });
         } catch (e) {
@@ -397,6 +494,7 @@
             });
             bindAdminToggles();
             await adminLoadPending();
+            await adminLoadArtists();
         } catch (e) {
             setAdminSecret('');
             adminUnlocked = false;
@@ -430,6 +528,7 @@
                 });
                 bindAdminToggles();
                 await adminLoadPending();
+                await adminLoadArtists();
             } catch (e) {
                 setAdminSecret('');
                 adminUnlocked = false;
